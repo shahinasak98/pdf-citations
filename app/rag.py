@@ -32,7 +32,6 @@ def index_chunks(document_id: str, filename: str, chunks: List[Dict]) -> int:
         )
 
     # Upsert: if re-indexing same doc_id, overwrite same ids
-    print("my-check", ids, docs, metas)
     collection.upsert(ids=ids, documents=docs, metadatas=metas)
     return len(ids)
 

@@ -28,9 +28,8 @@ def health():
 
 @app.post("/index", response_model=IndexResponse)
 async def index_pdf(file: UploadFile = File(...)):
-    # print("Nam", file)
-    # if not file.filename.lower().endswith(".pdf"):
-    #     raise HTTPException(status_code=400, detail="Please upload a .pdf file")
+    if not file.filename.lower().endswith(".pdf"):
+        raise HTTPException(status_code=400, detail="Please upload a .pdf file")
 
     ensure_dir(settings.UPLOAD_DIR)
     document_id = new_id("doc_")
