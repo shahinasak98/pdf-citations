@@ -12,7 +12,7 @@ def index_chunks(document_id: str, filename: str, chunks: List[Dict]) -> int:
     """
     Store chunks with metadata: document_id, filename, page
     """
-    collection = get_collection()
+    collection = get_collection()question
 
     ids = []
     docs = []
@@ -84,7 +84,7 @@ def answer_with_citations(question: str, document_id: Optional[str]) -> Dict:
         "When you use sources, include citations like [1], [2] matching the source numbers.\n"
         "Do not invent page numbers or content."
     )
-    prompt = (
+    user = (
         "Answer only from the provided PDF sources. "
         "If the answer is not present, say you do not know. "
         "Use inline citations like [1], [2].\n\n"
@@ -100,7 +100,7 @@ def answer_with_citations(question: str, document_id: Optional[str]) -> Dict:
         },
         {
             "role": "user",
-            "content": prompt
+            "content": user
         }
     ],
     temperature=0.2,
